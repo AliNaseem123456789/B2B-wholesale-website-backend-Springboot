@@ -1,0 +1,32 @@
+@RestController
+@RequestMapping("/api")
+public class AuthController {
+    
+    @Autowired
+    private UserRepository userRepository;
+    
+    @GetMapping("/user/{id}")  
+    public ResponseEntity<?> getProfileById(@PathVariable Long id) {  
+        
+        Optional<User> userCheck = userRepository.findById(id);
+        
+        // IF-ELSE BLOCK
+        if (userCheck.isPresent()) {  // .isPresent() not just userCheck
+            User user = userCheck.get();  // .get() works on Optional
+            
+            UserResponseDto response = new UserResponseDto(
+                user.getId(),      // getId() not getID()
+                user.getUsername(), // getUsername() not getName()
+                user.getEmail()
+            );
+            
+            return ResponseEntity.ok(response); 
+        } else {
+            Map<String, String> error = new HashMap<>();  // 
+            error.put("message", "User not found");
+            error.put("details", "No user exists with ID: " + id);
+            
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);  
+        }
+    }
+}

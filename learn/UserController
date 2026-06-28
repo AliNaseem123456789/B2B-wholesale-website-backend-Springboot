@@ -1,0 +1,8 @@
+@RestController
+@RequestMapping("/api")
+
+public class Controller
+{
+    @Autowired 
+    private UserRepository userRepository
+}

@@ -1,0 +1,44 @@
+// Add to ProductRepository
+@Repository
+public interface ProductRepository extends JpaRepository<Product, Long> {
+    
+    // Existing methods...
+    List<Product> findByCategory(String category);
+    List<Product> findByNameContainingIgnoreCase(String name);
+    List<Product> findBySellerId(Long sellerId);
+    
+    // NEW METHODS NEEDED:
+    List<Product> findByStockGreaterThan(Integer threshold);  // For in-stock products
+    
+    @Query("SELECT p FROM Product p WHERE p.seller.id = :sellerId AND p.stock > 0")
+    List<Product> findAvailableProductsBySeller(@Param("sellerId") Long sellerId);
+}
+
+// Add to CartItemRepository
+@Repository
+public interface CartItemRepository extends JpaRepository<CartItem, Long> {
+    
+    List<CartItem> findByUserId(Long userId);
+    Optional<CartItem> findByUserIdAndProductId(Long userId, Long productId);
+    void deleteByUserId(Long userId);
+    
+    // NEW METHODS NEEDED:
+    @Query("SELECT ci FROM CartItem ci JOIN FETCH ci.product WHERE ci.user.id = :userId")
+    List<CartItem> findUserCartWithProducts(@Param("userId") Long userId);
+    
+    @Modifying
+    @Transactional
+    @Query("DELETE FROM CartItem ci WHERE ci.user.id = :userId")
+    void clearUserCart(@Param("userId") Long userId);
+}
+
+// Add to OrderRepository  
+@Repository
+public interface OrderRepository extends JpaRepository<Order, Long> {
+    
+    List<Order> findByUserId(Long userId);
+    List<Order> findByUserIdOrderByOrderDateDesc(Long userId);  // Newest first
+    
+    @Query("SELECT o FROM Order o JOIN FETCH o.user WHERE o.id = :orderId")
+    Optional<Order> findOrderWithUser(@Param("orderId") Long orderId);
+}

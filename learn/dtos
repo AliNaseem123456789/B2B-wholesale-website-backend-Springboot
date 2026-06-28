@@ -1,0 +1,99 @@
+// DTO for Product Response (don't expose seller password!)
+package com.example.demo.dto;
+
+import java.math.BigDecimal;
+
+public class ProductResponse {
+    private Long id;
+    private String name;
+    private BigDecimal price;
+    private Integer stock;
+    private String category;
+    private Long sellerId;  // Only seller ID, not full User object
+    private String sellerName;
+    
+    public ProductResponse(Long id, String name, BigDecimal price, 
+                           Integer stock, String category, 
+                           Long sellerId, String sellerName) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+        this.stock = stock;
+        this.category = category;
+        this.sellerId = sellerId;
+        this.sellerName = sellerName;
+    }
+    
+    // Getters
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public BigDecimal getPrice() { return price; }
+    public Integer getStock() { return stock; }
+    public String getCategory() { return category; }
+    public Long getSellerId() { return sellerId; }
+    public String getSellerName() { return sellerName; }
+}
+// DTO for Cart Response
+package com.example.demo.dto;
+
+import java.math.BigDecimal;
+
+public class CartItemResponse {
+    private Long cartItemId;
+    private Long productId;
+    private String productName;
+    private BigDecimal productPrice;
+    private Integer quantity;
+    private BigDecimal subtotal;
+    
+    public CartItemResponse(Long cartItemId, Long productId, String productName,
+                            BigDecimal productPrice, Integer quantity, BigDecimal subtotal) {
+        this.cartItemId = cartItemId;
+        this.productId = productId;
+        this.productName = productName;
+        this.productPrice = productPrice;
+        this.quantity = quantity;
+        this.subtotal = subtotal;
+    }
+    
+    // Getters
+    public Long getCartItemId() { return cartItemId; }
+    public Long getProductId() { return productId; }
+    public String getProductName() { return productName; }
+    public BigDecimal getProductPrice() { return productPrice; }
+    public Integer getQuantity() { return quantity; }
+    public BigDecimal getSubtotal() { return subtotal; }
+}
+
+// DTO for Order Response
+package learn;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public class OrderResponse {
+    private Long orderId;
+    private Long userId;
+    private String username;
+    private BigDecimal totalAmount;
+    private String status;
+    private String orderDate;
+    
+    public OrderResponse(Long orderId, Long userId, String username,
+                         BigDecimal totalAmount, String status, LocalDateTime orderDate) {
+        this.orderId = orderId;
+        this.userId = userId;
+        this.username = username;
+        this.totalAmount = totalAmount;
+        this.status = status;
+        this.orderDate = orderDate.toString();
+    }
+    
+    // Getters
+    public Long getOrderId() { return orderId; }
+    public Long getUserId() { return userId; }
+    public String getUsername() { return username; }
+    public BigDecimal getTotalAmount() { return totalAmount; }
+    public String getStatus() { return status; }
+    public String getOrderDate() { return orderDate; }
+}
